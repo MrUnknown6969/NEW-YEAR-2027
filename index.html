@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Bacchu • Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-glow"></div>
+
+  <!-- Optional Background Music (add music.mp3 in the same folder) -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" class="music-btn" title="Toggle Music">🎵 Music: Off</button>
+
+  <!-- Stage Progress Indicator -->
+  <div class="progress-bar-container">
+    <div id="progress-fill"></div>
+  </div>
+  <div class="stage-counter" id="stage-counter">Stage 1 / 8</div>
+
+  <!-- Lightbox Modal for Polaroid Zoom -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Zoomed memory" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Main Container -->
+  <main id="app">
+
+    <!-- STAGE 1: THE GRAND GATEWAY -->
+    <section class="stage active" data-stage="1">
+      <div class="glass-card hero-card">
+        <div class="ornament">✦ ─── ✦</div>
+        <p class="eyebrow">A Little Universe For Me</p>
+        <h1 class="script-title glow-text">My Bacchu ❤️</h1>
+        <p class="subtitle">Before 2026 fades away and 2027 begins, I built something special just for you. Put your headphones on, take a breath, and step inside.</p>
+        <div class="countdown-box" id="countdown">
+          <div class="time-pill"><span id="days">00</span><small>Days</small></div>
+          <div class="time-pill"><span id="hours">00</span><small>Hrs</small></div>
+          <div class="time-pill"><span id="minutes">00</span><small>Min</small></div>
+          <div class="time-pill"><span id="seconds">00</span><small>Sec</small></div>
+        </div>
+        <button class="btn-gold next-btn">Enter Our 2027 ✨</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2: THE 2026 TIME CAPSULE -->
+    <section class="stage" data-stage="2">
+      <div class="stage-header">
+        <p class="eyebrow">Chapter One</p>
+        <h2 class="cinzel-title">Our 2026 Rollercoaster</h2>
+        <p class="subtitle">Tap each memory card to reveal what this year meant to me.</p>
+      </div>
+      <div class="timeline-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">Jan – Mar</span>
+              <h3>The Chaotic Start</h3>
+              <p class="tap-hint">Tap to reveal</p>
+            </div>
+            <div class="flip-back">
+              <p>Arguments, exams, stress, and chaos—yet somehow through every storm, we kept choosing each other.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">May – Jun</span>
+              <h3>A New Chapter</h3>
+              <p class="tap-hint">Tap to reveal</p>
+            </div>
+            <div class="flip-back">
+              <p>Even after arguments before every exam, you did your best. So proud of how far you've come.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <span class="badge">Jul – Dec</span>
+              <h3>Still Standing</h3>
+              <p class="tap-hint">Tap to reveal</p>
+            </div>
+            <div class="flip-back">
+              <p>Long distance tested us, silence scared us, but our bond proved stronger than every tough day we faced.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn">What I Love Most →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3: WHAT I LOVE MOST ABOUT YOU -->
+    <section class="stage" data-stage="3">
+      <div class="stage-header">
+        <p class="eyebrow">Chapter Two</p>
+        <h2 class="cinzel-title">What I Love Most About You</h2>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="icon">🤍</div>
+          <h3>Your Pure Heart</h3>
+          <p>No matter how much we argue, you're genuinely sweet inside and care about the smallest things for me. Even in long distance, your love feels like comfort and warmth.</p>
+        </div>
+        <div class="reason-card">
+          <div class="icon">🎨</div>
+          <h3>Your Creativity</h3>
+          <p>Your Lippan art, Madhubani paintings, embroidery, mandala — the patience and love you pour into your arts always amazes me.</p>
+        </div>
+        <div class="reason-card">
+          <div class="icon">✨</div>
+          <h3>Your Little Joys</h3>
+          <p>The way your mood lights up when you are happy—whether you are laughing on a video call or excited to show me something new you made or a new dress you wear.</p>
+        </div>
+        <div class="reason-card">
+          <div class="icon">🌙</div>
+          <h3>Your Quiet Strength</h3>
+          <p>You've handled college shifts, exams, family moments, and stress this year—and you still keep showing up and trying your best.</p>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn">Open Our Gallery →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4: POLAROID MEMORY GALLERY -->
+    <section class="stage" data-stage="4">
+      <div class="stage-header">
+        <p class="eyebrow">Chapter Three</p>
+        <h2 class="cinzel-title">My Favorite Frames</h2>
+        <p class="subtitle">Tap any photo to zoom in ✨</p>
+      </div>
+      <div class="polaroid-gallery">
+        <figure class="polaroid rot-left" onclick="openLightbox(this)">
+          <img src="photos/1.jpg" alt="Memory 1" onerror="this.src='https://placehold.co/320x360/1a1423/f3d28f?text=Add+photos/1.jpg'">
+          <figcaption>That smile fixes my mood in 2 seconds ❤️</figcaption>
+        </figure>
+        <figure class="polaroid rot-right" onclick="openLightbox(this)">
+          <img src="photos/2.jpg" alt="Memory 2" onerror="this.src='https://placehold.co/320x360/1a1423/f3d28f?text=Add+photos/2.jpg'">
+          <figcaption>My favorite artist in the world 🎨</figcaption>
+        </figure>
+        <figure class="polaroid rot-left-sm" onclick="openLightbox(this)">
+          <img src="photos/3.jpg" alt="Memory 3" onerror="this.src='https://placehold.co/320x360/1a1423/f3d28f?text=Add+photos/3.jpg'">
+          <figcaption>Butuki Bauni ✨</figcaption>
+        </figure>
+        <figure class="polaroid rot-right-sm" onclick="openLightbox(this)">
+          <img src="photos/4.jpg" alt="Memory 4" onerror="this.src='https://placehold.co/320x360/1a1423/f3d28f?text=Add+photos/4.jpg'">
+          <figcaption>Forever my Bacchu 🤍</figcaption>
+        </figure>
+      </div>
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn">Read My Letter →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 5: INTERACTIVE ENVELOPE + HONEST 2026 LETTER -->
+    <section class="stage" data-stage="5">
+      <div class="stage-header">
+        <p class="eyebrow">Chapter Four</p>
+        <h2 class="script-title">Straight From My Heart</h2>
+      </div>
+
+      <!-- Sealed Envelope View -->
+      <div id="envelope-wrap" class="envelope-wrap" onclick="openEnvelope()">
+        <div class="envelope-box">
+          <div class="wax-seal">❤️</div>
+          <p>Tap to break the seal & read</p>
+        </div>
+      </div>
+
+      <!-- Revealed Letter View -->
+      <div id="letter-card" class="glass-card letter-card hidden">
+        <div class="letter-body" id="typewriter-letter"></div>
+        <button class="btn-outline small-btn" id="skip-type-btn">Show Full Letter</button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn">Release Wish Lanterns →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 6: INTERACTIVE WISH LANTERNS -->
+    <section class="stage" data-stage="6">
+      <div class="stage-header">
+        <p class="eyebrow">Chapter Five</p>
+        <h2 class="cinzel-title">Sky Lanterns For 2027</h2>
+        <p class="subtitle">Tap the button to release glowing wishes into the 2027 night sky.</p>
+      </div>
+      <div class="lantern-sky" id="lantern-sky">
+        <div class="wish-toast" id="wish-toast">Release a lantern to reveal a wish ✨</div>
+      </div>
+      <div class="center-action">
+        <button class="btn-gold" id="release-lantern-btn">Release a Lantern 🏮 (<span id="lantern-count">0</span>/5)</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn">Unlock 2027 Promises →</button>
+      </div>
+    </section>
+
+    <!-- STAGE 7: THE 2027 PROMISE VAULT -->
+    <section class="stage" data-stage="7">
+      <div class="glass-card vault-card">
+        <p class="eyebrow">Chapter Six</p>
+        <h2 class="cinzel-title">Our 2027 Promise Vault</h2>
+        <p class="subtitle">Tap each promise to seal it for the new year.</p>
+        <ul class="promise-list">
+          <li class="promise-item" onclick="togglePromise(this)">
+            <span class="check">○</span>
+            <span>To be a safe space where we speak our hearts without overthinking.</span>
+          </li>
+          <li class="promise-item" onclick="togglePromise(this)">
+            <span class="check">○</span>
+            <span>To listen patiently and solve tough moments together, not with silence.</span>
+          </li>
+          <li class="promise-item" onclick="togglePromise(this)">
+            <span class="check">○</span>
+            <span>To prioritize your health, peace, and happiness.</span>
+          </li>
+          <li class="promise-item" onclick="togglePromise(this)">
+            <span class="check">○</span>
+            <span>To keep cheering for your dreams—and mine—all the way.</span>
+          </li>
+        </ul>
+        <p id="seal-status" class="seal-status">Seal all 4 promises to unlock the grand glow ✨</p>
+      </div>
+      <div class="nav-row">
+        <button class="btn-outline prev-btn">← Back</button>
+        <button class="btn-gold next-btn" id="finale-btn">Trigger Grand Finale 🎆</button>
+      </div>
+    </section>
+
+    <!-- STAGE 8: GRAND MIDNIGHT FINALE -->
+    <section class="stage" data-stage="8">
+      <div class="glass-card finale-card">
+        <div class="ornament">✦ ─── ✦</div>
+        <p class="eyebrow">Welcome To The New Year</p>
+        <h1 class="cinzel-title mega-year">2027</h1>
+        <h2 class="script-title glow-text">Happy New Year, My Bacchu! ❤️</h2>
+        <p class="finale-msg">
+          Thank you for being the most important part of my 2026.<br/>
+          No matter how many ups and downs come our way, my love for you isn't going anywhere.<br/><br/>
+          Love you loads, my bacchi!
+        </p>
+        <p class="signature">— Forever Yours, Uttu</p>
+        <div class="finale-actions">
+          <button class="btn-gold" id="more-fireworks-btn">Launch More Fireworks 🎇</button>
+          <button class="btn-outline" id="replay-btn">Replay Journey ↺</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
